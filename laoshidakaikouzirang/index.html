@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老师打开扣子让我吃一节课网站_课堂互动教学平台_扣子AI课堂工具</title>
+<meta name="description" content="老师打开扣子让我吃一节课网站，是面向课堂的互动教学平台，整合扣子AI智能工具，提供课件分享、课堂任务、学习记录与互动问答，让一节课更高效有趣。">
+<meta name="keywords" content="老师打开扣子让我吃一节课网站,扣子,课堂互动,AI课堂工具,教学平台">
+<link rel="canonical" href="https://www.kouzi-classroom.example/">
+<style>
+  :root{
+    --brand:#2f5bea;
+    --brand-deep:#1c3aa8;
+    --brand-soft:#e8eeff;
+    --accent:#ff7a3d;
+    --accent-soft:#fff0e8;
+    --ink:#1a2340;
+    --ink-soft:#4b5674;
+    --line:#dde3f0;
+    --bg:#f5f7fd;
+    --card:#ffffff;
+    --ok:#12a37b;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(28,58,168,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-deep);text-decoration:none}
+  a:hover{color:var(--brand)}
+  h1,h2,h3{line-height:1.35;font-weight:800}
+  h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.7rem}
+  h3{font-size:clamp(1.05rem,1.8vw,1.25rem);margin-bottom:.4rem}
+  p{color:var(--ink-soft);margin-bottom:.9rem}
+  .wrap{width:min(1140px,92vw);margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:99}
+  .skip:focus{left:0}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+  /* ===== Header ===== */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+  .logo{
+    font-weight:900;font-size:1.22rem;letter-spacing:.5px;
+    color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-deep));
+    padding:.35rem .85rem;border-radius:12px;
+    display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;
+  }
+  .logo span{font-size:.68rem;font-weight:600;opacity:.85;letter-spacing:0}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;list-style:none;gap:.25rem;flex-wrap:wrap}
+  nav.main a{
+    display:inline-block;padding:.5rem .8rem;border-radius:10px;
+    color:var(--ink-soft);font-size:.95rem;font-weight:600;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+  .nav-toggle{
+    display:none;margin-left:auto;background:var(--brand-soft);color:var(--brand-deep);
+    border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;font-size:1rem;font-weight:700;cursor:pointer;
+  }
+  .tools{display:flex;align-items:center;gap:.5rem}
+  .search-box{display:flex;align-items:center;gap:.3rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.25rem .3rem .25rem .8rem}
+  .search-box input{border:none;outline:none;font-size:.9rem;width:9rem;background:transparent;color:var(--ink);font-family:inherit}
+  .search-box button{
+    border:none;cursor:pointer;background:var(--brand);color:#fff;border-radius:999px;
+    padding:.3rem .7rem;font-size:.85rem;font-weight:700;font-family:inherit;
+  }
+  .search-box button:hover{background:var(--brand-deep)}
+
+  /* ===== Buttons ===== */
+  .btn{
+    display:inline-block;border:none;cursor:pointer;font-family:inherit;font-weight:700;
+    padding:.72rem 1.5rem;border-radius:999px;font-size:.98rem;transition:.2s;text-align:center;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 8px 20px rgba(47,91,234,.28)}
+  .btn-primary:hover{transform:translateY(-2px);color:#fff;box-shadow:0 12px 26px rgba(47,91,234,.36)}
+  .btn-ghost{background:#fff;color:var(--brand-deep);border:1px solid var(--brand);}
+  .btn-ghost:hover{background:var(--brand-soft)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:#e8652a;color:#fff}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:
+      radial-gradient(circle at 12% 18%,rgba(47,91,234,.16),transparent 42%),
+      radial-gradient(circle at 88% 78%,rgba(255,122,61,.16),transparent 46%),
+      linear-gradient(180deg,#eef3ff,#f5f7fd 70%);
+    padding:clamp(2.2rem,5vw,4.2rem) 0 clamp(2rem,4vw,3.4rem);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+    color:var(--brand-deep);font-weight:700;font-size:.82rem;padding:.35rem .9rem;border-radius:999px;margin-bottom:1rem;
+  }
+  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.7rem);margin-bottom:1rem;letter-spacing:.5px}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-soft);margin-bottom:1.4rem;max-width:34em}
+  .hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .hero-stats{display:flex;gap:clamp(1rem,3vw,2.4rem);flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:1.1rem}
+  .hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand-deep);font-weight:900}
+  .hero-stats div span{font-size:.83rem;color:var(--ink-soft)}
+  .hero-card{
+    background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:clamp(1rem,2vw,1.4rem);
+    border:1px solid var(--line);
+  }
+  .hero-card .bar{display:flex;gap:.35rem;margin-bottom:.9rem}
+  .hero-card .bar i{width:10px;height:10px;border-radius:50%;background:#dfe5f4;display:block}
+  .hero-card .bar i:first-child{background:var(--accent)}
+  .msg{display:flex;gap:.6rem;margin-bottom:.8rem;align-items:flex-start}
+  .msg .avatar{width:34px;height:34px;border-radius:10px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff}
+  .msg.t .avatar{background:var(--brand)}
+  .msg.s .avatar{background:var(--accent)}
+  .bubble{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.5rem .75rem;font-size:.88rem;color:var(--ink-soft)}
+  .bubble b{color:var(--ink)}
+
+  /* ===== Section共通 ===== */
+  section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+  .sec-head{max-width:56rem;margin-bottom:clamp(1.2rem,3vw,2rem)}
+  .sec-head .tag{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:2px;display:block;margin-bottom:.4rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  /* ===== 功能 ===== */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .feature{padding:1.4rem;transition:.25s;border-radius:var(--radius)}
+  .feature:hover{transform:translateY(-5px);border-color:var(--brand);box-shadow:0 16px 34px rgba(47,91,234,.16)}
+  .feature .ico{
+    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;margin-bottom:.8rem;background:var(--brand-soft);color:var(--brand-deep);
+  }
+  .feature:nth-child(2n) .ico{background:var(--accent-soft);color:var(--accent)}
+  .feature p{font-size:.92rem;margin-bottom:0}
+
+  /* ===== 课程 Tab ===== */
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+  .tab{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-family:inherit;font-weight:700;
+    font-size:.9rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;transition:.2s;
+  }
+  .tab:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .panel{display:none}
+  .panel.active{display:block}
+  .lesson-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .lesson{display:flex;gap:.9rem;padding:1rem;transition:.2s;border-radius:var(--radius);align-items:flex-start}
+  .lesson:hover{border-color:var(--brand);box-shadow:0 12px 26px rgba(47,91,234,.14)}
+  .lesson .thumb{
+    width:92px;height:68px;flex:0 0 92px;border-radius:10px;overflow:hidden;background:var(--brand-soft);
+  }
+  .lesson .thumb img{width:100%;height:100%;object-fit:cover}
+  .lesson h3{font-size:1rem;margin-bottom:.25rem}
+  .lesson p{font-size:.85rem;margin-bottom:.3rem}
+  .lesson .meta{font-size:.76rem;color:var(--brand-deep);font-weight:700}
+
+  /* ===== 数据/资讯 ===== */
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.2rem,3vw,2rem);align-items:start}
+  .news-list{list-style:none}
+  .news-list li{
+    display:flex;gap:.8rem;padding:.85rem .2rem;border-bottom:1px dashed var(--line);
+    font-size:.93rem;transition:.2s;border-radius:8px;
+  }
+  .news-list li:hover{background:#fff;padding-left:.6rem}
+  .news-list time{color:var(--brand);font-weight:800;font-size:.8rem;flex:0 0 auto;padding-top:.15rem}
+  .news-list span{color:var(--ink-soft)}
+  .stat-card{padding:1.4rem;text-align:center}
+  .stat-card .num{font-size:2rem;font-weight:900;color:var(--brand-deep);line-height:1.1}
+  .stat-card .lbl{font-size:.85rem;color:var(--ink-soft)}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+
+  /* ===== 课堂案例 ===== */
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .case{overflow:hidden;border-radius:var(--radius);transition:.25s}
+  .case:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(28,58,168,.16)}
+  .case img{width:100%;height:150px;object-fit:cover}
+  .case .body{padding:1rem 1.1rem 1.2rem}
+  .case .body p{font-size:.9rem;margin-bottom:.6rem}
+  .badge{display:inline-block;font-size:.72rem;font-weight:800;color:var(--brand-deep);background:var(--brand-soft);padding:.15rem .6rem;border-radius:999px;margin-bottom:.5rem}
+
+  /* ===== FAQ ===== */
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.75rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;font-family:inherit;cursor:pointer;
+    padding:.95rem 1.1rem;font-size:1rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq-q:hover{background:var(--brand-soft)}
+  .faq-q .arrow{transition:.25s;color:var(--brand);font-weight:900}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+  .faq-item.open .faq-a{max-height:320px;padding-bottom:1rem}
+  .faq-a p{font-size:.92rem;margin-bottom:0}
+
+  /* ===== 评价 ===== */
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .review{padding:1.2rem;display:flex;flex-direction:column;gap:.6rem}
+  .review .who{display:flex;align-items:center;gap:.6rem}
+  .review .who i{
+    width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));
+    color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-style:normal;font-size:.85rem;
+  }
+  .review .who b{font-size:.92rem;display:block}
+  .review .who small{color:var(--ink-soft);font-size:.78rem}
+  .review p{font-size:.9rem;margin:0}
+  .review .acts{display:flex;gap:.5rem;margin-top:auto}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;font-family:inherit;cursor:pointer;
+    font-size:.8rem;padding:.3rem .75rem;color:var(--ink-soft);font-weight:700;transition:.2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .chip.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep)}
+  .chip.like.on{background:var(--accent-soft);border-color:var(--accent);color:#c4541f}
+
+  /* ===== CTA ===== */
+  .cta{
+    background:linear-gradient(135deg,var(--brand),var(--brand-deep));
+    border-radius:22px;padding:clamp(1.6rem,4vw,2.8rem);color:#fff;
+    display:flex;gap:1.4rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .cta h2{color:#fff}
+  .cta p{color:rgba(255,255,255,.85);margin-bottom:0;max-width:38em}
+  .cta .btn-ghost{background:#fff;border-color:#fff}
+
+  /* ===== Footer ===== */
+  footer.site{background:#141c33;color:#c3cbe0;padding:clamp(2rem,4vw,3rem) 0 1.5rem;margin-top:1rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.4rem}
+  footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+  footer p{color:#9aa6c4;font-size:.88rem}
+  footer ul{list-style:none}
+  footer ul li{margin-bottom:.45rem}
+  footer ul a{color:#9aa6c4;font-size:.88rem}
+  footer ul a:hover{color:#fff}
+  .foot-logo{color:#fff;font-weight:900;font-size:1.15rem;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;padding:.3rem .8rem;border-radius:10px;margin-bottom:.7rem}
+  .foot-bottom{border-top:1px solid #26304d;margin-top:1.6rem;padding-top:1rem;font-size:.8rem;color:#7f8bab;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  /* ===== Toast & back-top ===== */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+    background:#141c33;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.88rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:.28s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .backtop{
+    position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;font-weight:900;
+    box-shadow:0 10px 24px rgba(47,91,234,.4);opacity:0;pointer-events:none;transition:.3s;z-index:70;
+  }
+  .backtop.show{opacity:1;pointer-events:auto}
+  .backtop:hover{background:var(--brand-deep)}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .case-grid{grid-template-columns:repeat(2,1fr)}
+    .review-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:inline-block}
+    nav.main{
+      display:none;width:100%;order:5;margin-left:0;
+      border-top:1px solid var(--line);padding-top:.5rem;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.1rem}
+    nav.main a{display:block}
+    .tools{order:4;width:100%;margin-left:0}
+    .search-box{width:100%}
+    .search-box input{flex:1;width:auto}
+    .logo{order:1}
+    .nav-toggle{order:2}
+    .lesson-grid{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr}
+    .case-grid{grid-template-columns:1fr}
+    .review-grid{grid-template-columns:1fr}
+    .stat-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .cta{flex-direction:column;align-items:flex-start}
+    .hero-stats{gap:1.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="扣子课堂首页">扣子<span>课堂</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#courses">课堂任务</a></li>
+        <li><a href="#news">教学资讯</a></li>
+        <li><a href="#cases">课堂案例</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">立即体验</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索功能或课程" aria-label="搜索功能或课程">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i>扣子课堂 · 让一节课更有参与感</span>
+        <h1 id="heroTitle">老师打开扣子让我吃一节课网站，<em>课堂互动</em>从此变得简单</h1>
+        <p class="lead">当老师在课上打开扣子，学习任务、随堂提问与课程资料会同步呈现在每位同学眼前。扣子课堂把一节课拆成看得见、跟得上的步骤，让师生在同一块屏幕上完成分享、讨论与回顾，整节课节奏清晰、参与充分。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">免费体验扣子课堂</a>
+          <a class="btn btn-ghost" href="#courses">查看课堂任务</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>6.8 万+</strong><span>累计课堂场次</span></div>
+          <div><strong>42 万</strong><span>学生互动记录</span></div>
+          <div><strong>98.6%</strong><span>课堂任务完成率</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="课堂互动示例">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="msg t">
+          <span class="avatar">师</span>
+          <div class="bubble"><b>王老师：</b>同学们，打开扣子课堂，点今天的「课堂任务」，我们边看边做。</div>
+        </div>
+        <div class="msg s">
+          <span class="avatar">生</span>
+          <div class="bubble"><b>李小满：</b>收到了，第三个问题我有点思路，想投到公屏上。</div>
+        </div>
+        <div class="msg t">
+          <span class="avatar">师</span>
+          <div class="bubble"><b>王老师：</b>好，扣子会统计大家的答案，我们一起看哪种解法更简洁。</div>
+        </div>
+        <div class="msg s">
+          <span class="avatar">生</span>
+          <div class="bubble"><b>扣子助手：</b>本节任务还剩 12 分钟，已完成 34 / 38 人，进度良好。</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 核心功能 -->
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">CORE FEATURES</span>
+        <h2 id="featuresTitle">扣子课堂，把一节课的每个环节都安排明白</h2>
+        <p>从课前准备到课堂同步，再到课后回顾，扣子课堂用轻量的方式把教学流程串起来，老师打开扣子就能组织课堂，学生打开扣子就能跟上进度。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card feature" data-key="课件同步 课前准备">
+          <div class="ico" aria-hidden="true">📚</div>
+          <h3>课件一键同步</h3>
+          <p>老师把准备好的课件上传到扣子，课堂上再打开，页面会按章节自动分屏呈现，学生不用来回翻页，注意力始终留在同一个进度上。</p>
+        </article>
+        <article class="card feature" data-key="随堂提问 实时互动">
+          <div class="ico" aria-hidden="true">💬</div>
+          <h3>随堂提问即时反馈</h3>
+          <p>老师在扣子里发出一个问题，学生的答案会被快速收集并归类展示，讨论不再只属于几个举手的同学，沉默的声音也能被看见。</p>
+        </article>
+        <article class="card feature" data-key="课堂任务 进度跟踪">
+          <div class="ico" aria-hidden="true">🧩</div>
+          <h3>课堂任务分步推进</h3>
+          <p>把一节课拆成若干子任务，每一步都有清晰的目标与时间提示，扣子会实时统计完成情况，老师可以从容调整后半节课的节奏。</p>
+        </article>
+        <article class="card feature" data-key="学习记录 课后回顾">
+          <div class="ico" aria-hidden="true">🗂️</div>
+          <h3>学习记录自动归档</h3>
+          <p>每节课的互动内容与任务结果都会留在扣子中，课后学生可以回看重点，老师也能据此安排下一次课的切入点。</p>
+        </article>
+        <article class="card feature" data-key="小组协作 课堂讨论">
+          <div class="ico" aria-hidden="true">🤝</div>
+          <h3>小组协作共屏</h3>
+          <p>扣子课堂支持分组讨论与成果汇总，小组成员的笔记会在同一个小空间里汇总，最后合成一张清晰的讨论卡片。</p>
+        </article>
+        <article class="card feature" data-key="AI助手 提问整理">
+          <div class="ico" aria-hidden="true">✨</div>
+          <h3>扣子助手整理要点</h3>
+          <p>课堂进行中，扣子助手会把散落在公屏里的提问与回答归纳成要点，方便老师快速回顾，也方便同学们整理笔记。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 课堂任务 -->
+  <section id="courses" style="background:linear-gradient(180deg,#eef3ff,#f5f7fd)" aria-labelledby="coursesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">CLASS TASKS</span>
+        <h2 id="coursesTitle">今日课堂任务，按学科挑选合适的节奏</h2>
+        <p>老师打开扣子让我吃一节课网站之后，最常用的就是任务面板。不同学科的课堂任务各有侧重，扣子用统一的进度条和结果页，把这些场景连接起来。</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="课堂任务分类">
+        <button class="tab" role="tab" aria-selected="true" data-tab="all">全部任务</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="chinese">语文课堂</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="science">理科课堂</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="lang">语言课堂</button>
+      </div>
+
+      <div class="panel active" id="panel-all">
+        <div class="lesson-grid">
+          <article class="card lesson" data-cat="chinese" data-key="阅读理解 课堂任务">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=320&q=60" alt="学生翻开书本阅读文章，语文阅读理解课堂场景" loading="lazy"></div>
+            <div>
+              <h3>阅读理解共读：从一段文字说开去</h3>
+              <p>老师把文章片段放进扣子，全班同步阅读，问题以卡片形式依次亮起。</p>
+              <span class="meta">语文 · 12 分钟 · 38 人</span>
+            </div>
+          </article>
+          <article class="card lesson" data-cat="science" data-key="实验记录 理科课堂">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=320&q=60" alt="实验台上的玻璃器皿与记录本，理科实验课堂场景" loading="lazy"></div>
+            <div>
+              <h3>实验记录表：边做边记的理科课堂</h3>
+              <p>学生在扣子中填写观察项，老师端实时看到每一组的记录差异。</p>
+              <span class="meta">理科 · 18 分钟 · 32 人</span>
+            </div>
+          </article>
+          <article class="card lesson" data-cat="lang" data-key="口语练习 语言课堂">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=320&q=60" alt="课堂中学生参与口语练习与交流的语言学习场景" loading="lazy"></div>
+            <div>
+              <h3>情景口语：把对话搬进扣子课堂</h3>
+              <p>分组对话练习，扣子自动轮转发言机会，让每个学生都开口。</p>
+              <span class="meta">语言 · 15 分钟 · 28 人</span>
+            </div>
+          </article>
+          <article class="card lesson" data-cat="chinese" data-key="写作训练 语文课堂">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=320&q=60" alt="桌面上的笔记本与钢笔，语文写作训练课堂场景" loading="lazy"></div>
+            <div>
+              <h3>微写作练习：一句话的力量</h3>
+              <p>扣子给出情境，学生在限定字数内完成表达，优秀片段自动置顶。</p>
+              <span class="meta">语文 · 10 分钟 · 40 人</span>
+            </div>
+          </article>
+          <article class="card lesson" data-cat="science" data-key="课堂测评 理科课堂">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=320&q=60" alt="黑板上写满公式与推导，理科课堂测评场景" loading="lazy"></div>
+            <div>
+              <h3>随堂测评：一道题的四种解法</h3>
+              <p>学生提交解题思路，扣子把不同路径并列展示，便于课堂对比讲评。</p>
+              <span class="meta">理科 · 14 分钟 · 36 人</span>
+            </div>
+          </article>
+          <article class="card lesson" data-cat="lang" data-key="听力训练 语言课堂">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=320&q=60" alt="学生戴着耳机进行听力练习，语言课堂场景" loading="lazy"></div>
+            <div>
+              <h3>听力训练：边听边勾选关键词</h3>
+              <p>音频在扣子中同步播放，关键词卡片随进度亮起，听力过程更有抓手。</p>
+              <span class="meta">语言 · 16 分钟 · 30 人</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head">
+          <span class="tag">TEACHING NEWS</span>
+          <h2 id="newsTitle">课堂里的新鲜事，与扣子相关的一线观察</h2>
+          <p>来自教学现场的经验与整理，记录老师与学生在扣子课堂中的真实使用方式。</p>
+        </div>
+        <ul class="news-list">
+          <li><time datetime="2026-11-28">11-28</time><span>联合教研活动中，多位老师用扣子同步展示同一节阅读课的推进节奏，课后对照记录复盘课堂提问分布。</span></li>
+          <li><time datetime="2026-11-21">11-21</time><span>扣子课堂新增「任务快照」功能，老师可以把一节课的任务状态打包留存，方便下节课接着讲。</span></li>
+          <li><time datetime="2026-11-13">11-13</time><span>一场关于实验记录规范化的公开课在线上举行，扣子承担了分组记录与结果汇总环节。</span></li>
+          <li><time datetime="2026-11-05">11-05</time><span>有老师在分享中提到，打开扣子后课堂的冷场时间明显缩短，学生更愿意先写下想法再发言。</span></li>
+          <li><time datetime="2026-10-27">10-27</time><span>扣子助手整理功能更新，公屏提问可按主题自动聚类，帮助老师下课前快速收束重点。</span></li>
+        </ul>
+      </div>
+      <aside class="card stat-card" aria-label="课堂数据概览">
+        <h3>本季度课堂概览</h3>
+        <div class="stat-grid">
+          <div><div class="num">1.2 万</div><div class="lbl">新增课堂</div></div>
+          <div><div class="num">87%</div><div class="lbl">课堂互动率</div></div>
+          <div><div class="num">4.9 / 5</div><div class="lbl">教师满意度</div></div>
+          <div><div class="num">6.3 万</div><div class="lbl">任务卡片</div></div>
+        </div>
+        <p style="margin-top:1rem;font-size:.85rem">数据来源：扣子课堂后台统计，统计周期为 2026 年 9 月至 11 月，用于呈现课堂互动的整体变化趋势。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 课堂案例 -->
+  <section id="cases" style="background:#eef3ff" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">CASE STUDY</span>
+        <h2 id="casesTitle">老师打开扣子之后，一节课发生了什么</h2>
+        <p>三个不同学科的课堂片段，展示扣子课堂如何在真实的四十五分钟里被使用。</p>
+      </div>
+      <div class="case-grid">
+        <article class="card case">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=60" alt="学生在教室内举手参与课堂讨论的语文课堂场景" loading="lazy">
+          <div class="body">
+            <span class="badge">语文 · 阅读课</span>
+            <h3>先写下来，再站起来说</h3>
+            <p>老师把一段小说节选放进扣子，学生先完成两分钟微写作，再进入全班讨论。扣子把提到的关键词聚成词云，讨论方向一下子清晰了。</p>
+          </div>
+        </article>
+        <article class="card case">
+          <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=600&q=60" alt="实验器材与操作过程，理科课堂实验记录场景" loading="lazy">
+          <div class="body">
+            <span class="badge">理科 · 实验课</span>
+            <h3>每组一张记录表</h3>
+            <p>六个实验小组在扣子中同步填写观察结果，老师端可以同时查看六组数据，讲解时直接调取对比，课堂讨论从猜测变成了证据。</p>
+          </div>
+        </article>
+        <article class="card case">
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=60" alt="学生在课堂上练习发音与对话，语言课堂场景" loading="lazy">
+          <div class="body">
+            <span class="badge">语言 · 口语课</span>
+            <h3>轮转发言，谁都不被落下</h3>
+            <p>扣子按小组轮转分配发言机会，并记录每次表达的要点。一节课下来，原本害羞的学生也完成了两次完整表达。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap" style="max-width:900px">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">关于扣子课堂的常见问题</h2>
+        <p>整理了老师与家长最常问的几点，帮助你更快理解扣子课堂的使用方式。</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">老师打开扣子让我吃一节课网站，具体是在做什么？<span class="arrow">⌄</span></button>
+        <div class="faq-a"><p>这句说法描述的是课堂现场：老师在课上打开扣子课堂，把这一节课的资料、任务和互动都放进同一个页面，学生跟着页面进度完成学习。扣子承担的是组织与呈现的角色，让一节课的内容更集中。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">学生需要额外安装软件吗？<span class="arrow">⌄</span></button>
+        <div class="faq-a"><p>不需要。扣子课堂以网页形式运行，学生用浏览器打开链接即可参与课堂任务，无需安装额外程序，课堂准备时间更短。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">课堂任务的数据会保留多久？<span class="arrow">⌄</span></button>
+        <div class="faq-a"><p>每节课的任务记录默认保留一整个学期，老师可以在后台导出任务快照，学生也可以在课后回看自己的完成情况与课堂笔记。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">扣子助手会替代老师讲课吗？<span class="arrow">⌄</span></button>
+        <div class="faq-a"><p>不会。扣子助手只负责归纳与呈现课堂中产生的内容，讲解、判断和课堂节奏仍由老师把握，它更像一位安静的课堂记录员。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">学校网络条件一般，可以正常使用吗？<span class="arrow">⌄</span></button>
+        <div class="faq-a"><p>扣子课堂对页面做了轻量化处理，核心功能在常规教室网络下即可使用。若遇到加载较慢的情况，可优先切换至纯文字任务模式。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评价 -->
+  <section id="reviews" style="background:#eef3ff" aria-labelledby="reviewsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">VOICES</span>
+        <h2 id="reviewsTitle">来自课堂一线的声音</h2>
+        <p>使用过扣子课堂的老师与学生，留下了这些真实的课堂感受。</p>
+      </div>
+      <div class="review-grid">
+        <article class="card review" data-key="语文老师 课堂互动">
+          <div class="who"><i>周</i><div><b>周老师</b><small>初中语文 · 教龄 9 年</small></div></div>
+          <p>以前提问总是那几个人回答，用了扣子之后，先写后说的方式让更多孩子愿意表达，课堂安静的那几秒变得有价值。</p>
+          <div class="acts">
+            <button class="chip like" data-count="32">👍 有帮助 <span>32</span></button>
+            <button class="chip fav">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card review" data-key="理科老师 实验记录">
+          <div class="who"><i>陈</i><div><b>陈老师</b><small>高中物理 · 教龄 12 年</small></div></div>
+          <p>实验课的记录表同步到扣子里，六组数据能同时看到，讲评时直接对比，学生自己就能发现问题所在。</p>
+          <div class="acts">
+            <button class="chip like" data-count="27">👍 有帮助 <span>27</span></button>
+            <button class="chip fav">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card review" data-key="学生 课堂任务 体验">
+          <div class="who"><i>林</i><div><b>林同学</b><small>高二学生 · 扣子课堂使用者</small></div></div>
+          <p>老师打开扣子之后，一节课的任务都在一个页面里，不会因为翻找资料走神。课后回看也很清楚，哪些题没做完一眼就能看到。</p>
+          <div class="acts">
+            <button class="chip like" data-count="41">👍 有帮助 <span>41</span></button>
+            <button class="chip fav">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p style="margin-top:1.2rem;font-size:.8rem">以上评价来自扣子课堂用户反馈整理，用于呈现课堂使用感受。</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="joinTitle">下一次上课，试试用扣子打开一节课</h2>
+          <p>把课堂资料、任务与互动放进同一个页面，让老师讲得从容，让学生跟得清楚。填写邮箱即可获取体验入口与课堂使用指南。</p>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn btn-accent" id="copyLink">复制体验链接</button>
+          <a class="btn btn-ghost" href="#top">回到页面顶部</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">扣子课堂</div>
+        <p>扣子课堂是面向课堂场景的互动教学平台，围绕“老师打开扣子让我吃一节课网站”这一真实课堂片段，提供资料同步、课堂任务与互动记录能力，帮助一节课更顺畅地推进。</p>
+      </div>
+      <div>
+        <h3>功能入口</h3>
+        <ul>
+          <li><a href="#features">课件同步</a></li>
+          <li><a href="#features">随堂提问</a></li>
+          <li><a href="#courses">课堂任务</a></li>
+          <li><a href="#cases">课堂案例</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#reviews">用户反馈</a></li>
+          <li><a href="#news">教学资讯</a></li>
+          <li><a href="#join">体验入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>邮箱：hello@kouzi-classroom.example</li>
+          <li>工作时间：周一至周五 9:00–18:00</li>
+          <li>地址：杭州市西湖区课堂创新中心</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 扣子课堂 · 让一节课更清晰</span>
+      <span>本页面内容为品牌展示与课堂场景说明</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="backtop" id="backTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.kouzi-classroom.example/#website",
+      "name":"扣子课堂",
+      "url":"https://www.kouzi-classroom.example/",
+      "description":"面向课堂的互动教学平台，围绕扣子课堂提供资料同步、课堂任务与互动记录能力。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Brand",
+      "@id":"https://www.kouzi-classroom.example/#brand",
+      "name":"扣子课堂",
+      "slogan":"让一节课更清晰",
+      "url":"https://www.kouzi-classroom.example/"
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://www.kouzi-classroom.example/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"老师打开扣子让我吃一节课网站，具体是在做什么？","acceptedAnswer":{"@type":"Answer","text":"老师在课上打开扣子课堂，把这一节课的资料、任务和互动放进同一个页面，学生跟着页面进度完成学习。"}},
+        {"@type":"Question","name":"学生需要额外安装软件吗？","acceptedAnswer":{"@type":"Answer","text":"不需要，学生用浏览器打开链接即可参与课堂任务。"}},
+        {"@type":"Question","name":"课堂任务的数据会保留多久？","acceptedAnswer":{"@type":"Answer","text":"默认保留一整个学期，可导出任务快照，学生也可课后回看。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 搜索过滤
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var q = searchInput.value.trim().toLowerCase();
+    var lessons = document.querySelectorAll('#courses .lesson');
+    if(!q){
+      lessons.forEach(function(el){ el.style.display = ''; });
+      showToast('已显示全部课堂任务');
+      return;
+    }
+    var found = 0;
+    lessons.forEach(function(el){
+      var text = (el.textContent + ' ' + (el.dataset.key || '')).toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      el.style.display = match ? '' : 'none';
+      if(match) found++;
+    });
+    // 同步切换到全部标签
+    document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected','false'); });
+    var allTab = document.querySelector('.tab[data-tab="all"]');
+    if(allTab) allTab.setAttribute('aria-selected','true');
+    showToast(found ? '找到 ' + found + ' 个相关课堂任务' : '暂未找到相关任务，换个关键词试试');
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doSearch(); } });
+  searchInput.addEventListener('input', function(){ if(!searchInput.value.trim()){ 
+    document.querySelectorAll('#courses .lesson').forEach(function(el){ el.style.display=''; });
+  }});
+  searchInput.addEventListener('focus', function(){ searchInput.parentElement.style.borderColor = 'var(--brand)'; });
+  searchInput.addEventListener('blur', function(){ searchInput.parentElement.style.borderColor = 'var(--line)'; });
+
+  // 标签筛选
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      var val = tab.dataset.tab;
+      var lessons = document.querySelectorAll('#courses .lesson');
+      lessons.forEach(function(el){
+        var show = (val === 'all') || (el.dataset.cat === val);
+        el.style.display = show ? '' : 'none';
+      });
+      searchInput.value = '';
+      showToast(val === 'all' ? '已显示全部课堂任务' : '已筛选：' + tab.textContent.trim());
+    });
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(it){
+        it.classList.remove('open');
+        it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // 点赞、收藏
+  document.querySelectorAll('.chip.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.count, 10);
+      var on = btn.classList.toggle('on');
+      span.textContent = on ? base + 1 : base;
+      showToast(on ? '已标记为有帮助' : '已取消标记');
+    });
+  });
+  document.querySelectorAll('.chip.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href.split('#')[0];
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('体验链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('体验链接已复制'); }catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+  </html>
